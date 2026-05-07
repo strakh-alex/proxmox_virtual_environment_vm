@@ -20,17 +20,17 @@ module "proxmox_vm_advanced" {
   vm_id   = 100
 
   # ==================== CPU CONFIGURATION ====================
-  cpu_cores   = 4          # 4 vCPU cores
-  cpu_sockets = 1          # 1 socket (4 cores x 1 socket = 4 vCPU)
+  cpu_cores   = 4 # 4 vCPU cores
+  cpu_sockets = 1 # 1 socket (4 cores x 1 socket = 4 vCPU)
   cpu_type    = "x86-64-v2-AES"
 
   # ==================== MEMORY CONFIGURATION ====================
-  memory_mb       = 8192   # 8 GB dedicated RAM
-  memory_floating = 2048   # 2 GB floating (balloon) memory
+  memory_mb       = 8192 # 8 GB dedicated RAM
+  memory_floating = 2048 # 2 GB floating (balloon) memory
 
   # ==================== STORAGE CONFIGURATION ====================
-  disk_size_gb = 100       # 100 GB boot disk
-  disk_ssd     = true      # Use SSD for better performance
+  disk_size_gb = 100  # 100 GB boot disk
+  disk_ssd     = true # Use SSD for better performance
 
   # Optional: Add additional storage disks
   additional_disks = [
@@ -44,7 +44,7 @@ module "proxmox_vm_advanced" {
       datastore_id = "local-lvm"
       interface    = "scsi2"
       size_gb      = 500
-      ssd          = false  # HDD for archive storage
+      ssd          = false # HDD for archive storage
     }
   ]
 
@@ -67,13 +67,13 @@ module "proxmox_vm_advanced" {
   ipv4_gateway = "192.168.1.1"
 
   # IPv6 configuration (optional)
-  ipv6_address = ""  # Empty = auto-configuration
+  ipv6_address = "" # Empty = auto-configuration
   ipv6_netmask = 64
   ipv6_gateway = ""
 
   # ==================== DISPLAY CONFIGURATION ====================
-  vga_type  = "serial0"    # Serial console (recommended for servers)
-  bios_type = "seabios"    # SeaBIOS (or "ovmf" for UEFI)
+  vga_type  = "serial0" # Serial console (recommended for servers)
+  bios_type = "seabios" # SeaBIOS (or "ovmf" for UEFI)
 
   # ==================== CLOUD-INIT CONFIGURATION ====================
   cloud_init_variables = {
@@ -161,10 +161,10 @@ module "proxmox_vm_advanced" {
 output "vm_info" {
   description = "Virtual machine information"
   value = {
-    vm_id  = module.proxmox_vm_advanced.vm_id
+    vm_id   = module.proxmox_vm_advanced.vm_id
     vm_name = module.proxmox_vm_advanced.vm_name
-    node   = module.proxmox_vm_advanced.node_name
-    ip     = module.proxmox_vm_advanced.ipv4_address
+    node    = module.proxmox_vm_advanced.node_name
+    ip      = module.proxmox_vm_advanced.ipv4_address
   }
 }
 

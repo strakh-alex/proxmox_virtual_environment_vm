@@ -216,13 +216,7 @@ variable "bios_type" {
 variable "cloud_init_variables" {
   description = "Variables to pass to cloud-init user data template"
   type        = map(any)
-  default = {
-    hostname  = ""
-    username  = "ubuntu"
-    ssh_keys  = []
-    packages  = []
-    runcmd    = []
-  }
+  default     = {}
 }
 
 variable "include_network_config" {

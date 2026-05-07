@@ -32,7 +32,7 @@ output "vm_status" {
 
 output "ssh_connection_string" {
   description = "SSH connection string (if IP is set)"
-  value = var.ipv4_address != "" ? "ssh -i /path/to/key ${var.cloud_init_variables.username}@${var.ipv4_address}" : "IP address not set - use DHCP assigned address"
+  value       = var.ipv4_address != "" ? "ssh -i /path/to/key ${var.cloud_init_variables.username}@${var.ipv4_address}" : "IP address not set - use DHCP assigned address"
 }
 
 output "cloud_init_config_id" {

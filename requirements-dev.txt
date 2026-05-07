@@ -1,0 +1,6 @@
+# Development dependencies for Terraform module testing
+# Install with: pip install -r requirements-dev.txt
+
+# Optional: For documentation generation
+markdownlint-cli>=0.36.0
+

@@ -2,8 +2,8 @@
 # This example creates a control-plane node and worker nodes
 
 locals {
-  k8s_version = "1.28.0"
-  kubeadm_token = "abcdef.0123456789abcdef"  # Generate with: kubeadm token generate
+  k8s_version   = "1.28.0"
+  kubeadm_token = "abcdef.0123456789abcdef" # Generate with: kubeadm token generate
 
   nodes = {
     control-plane = {
@@ -51,8 +51,8 @@ module "k8s_nodes" {
   vm_name = each.value.hostname
   vm_id   = each.value.vm_id
 
-  cpu_cores = each.value.cpu_cores
-  memory_mb = each.value.memory_mb
+  cpu_cores    = each.value.cpu_cores
+  memory_mb    = each.value.memory_mb
   disk_size_gb = 50
 
   ipv4_address = each.value.ipv4_addr
@@ -99,7 +99,7 @@ module "k8s_nodes" {
         "cp /etc/kubernetes/admin.conf /home/ubuntu/.kube/config",
         "chown ubuntu:ubuntu /home/ubuntu/.kube/config",
         "kubectl apply -f https://raw.githubusercontent.com/flannel-io/flannel/master/Documentation/kube-flannel.yml"
-      ] : [
+        ] : [
         # Worker node join command
         "kubeadm join ${local.k8s_api_server} --token ${local.kubeadm_token} --discovery-token-unsafe-skip-ca-verification"
       ]

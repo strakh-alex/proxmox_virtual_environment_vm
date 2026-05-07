@@ -80,8 +80,8 @@ resource "proxmox_virtual_environment_vm" "cloud_vm" {
   initialization {
     datastore_id = var.storage_datastore
 
-    # User data for cloud-init
-    user_data_file_id = proxmox_virtual_environment_file.cloud_init_user_data.id
+    # User data for cloud-init (embedded)
+    user_data_file_id = local_file.cloud_init_user_data.id
 
     # Network configuration
     ip_config {
@@ -118,17 +118,21 @@ resource "proxmox_virtual_environment_vm" "cloud_vm" {
   }
 }
 
-# Cloud-init user data configuration
-resource "proxmox_virtual_environment_file" "cloud_init_user_data" {
-  content      = base64encode(templatefile("${path.module}/cloud-init/user-data.tpl", var.cloud_init_variables))
-  datastore_id = var.storage_datastore
-  file_name    = "snippets/user-data-${var.vm_name}.yaml"
+# Cloud-init user data configuration via local file
+locals {
+  cloud_init_data = base64encode(templatefile("${path.module}/cloud-init/user-data.tpl", merge(
+    {
+      hostname = var.cloud_init_variables["hostname"] != null ? var.cloud_init_variables["hostname"] : var.vm_name
+      username = var.cloud_init_variables["username"] != null ? var.cloud_init_variables["username"] : "ubuntu"
+      ssh_keys = var.cloud_init_variables["ssh_keys"] != null ? var.cloud_init_variables["ssh_keys"] : []
+      packages = var.cloud_init_variables["packages"] != null ? var.cloud_init_variables["packages"] : []
+      runcmd   = var.cloud_init_variables["runcmd"] != null ? var.cloud_init_variables["runcmd"] : []
+    }
+  )))
 }
 
-# Optional: Cloud-init network configuration
-resource "proxmox_virtual_environment_file" "cloud_init_network" {
-  count        = var.include_network_config ? 1 : 0
-  content      = base64encode(file("${path.module}/cloud-init/network-config.yaml"))
-  datastore_id = var.storage_datastore
-  file_name    = "snippets/network-config-${var.vm_name}.yaml"
+# Cloud-init file stored locally
+resource "local_file" "cloud_init_user_data" {
+  filename = "${var.storage_location}/user-data-${var.vm_name}.yaml"
+  content  = base64decode(local.cloud_init_data)
 }
