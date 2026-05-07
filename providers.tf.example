@@ -1,0 +1,91 @@
+# Proxmox Provider Configuration
+# This is an example provider configuration for using the Proxmox provider
+
+terraform {
+  required_version = ">= 1.0"
+
+  required_providers {
+    proxmox = {
+      source  = "bpg/proxmox"
+      version = ">= 0.40.0"
+    }
+  }
+}
+
+provider "proxmox" {
+  # Proxmox endpoint URL
+  # Can also be set via PROXMOX_VE_ENDPOINT environment variable
+  endpoint = var.proxmox_endpoint
+
+  # API Token (user@realm!tokenid=tokenvalue)
+  # Can also be set via PROXMOX_VE_API_TOKEN environment variable
+  api_token = var.proxmox_api_token
+
+  # Skip TLS certificate verification (not recommended for production)
+  # Can also be set via PROXMOX_VE_INSECURE environment variable
+  insecure = var.proxmox_insecure
+
+  # Minimum TLS version (default: "1.2")
+  # min_tls_version = "1.3"
+
+  # SSH connection settings (optional, for certain operations)
+  # ssh {
+  #   agent    = true
+  #   agent_socket = "unix:///run/user/1000/ssh"
+  #   username = var.proxmox_ssh_user
+  #   private_key = file("~/.ssh/id_rsa")
+  #   host = var.proxmox_host
+  #   port = 22
+  #   timeout = 300
+  # }
+
+  # Timeouts for API operations
+  # timeouts {
+  #   create = "1h"
+  #   read   = "10m"
+  #   update = "1h"
+  #   delete = "1h"
+  # }
+
+  # Retry configuration
+  # max_retries = 3
+  # retry_delay = 5
+}
+
+# Provider variables (add to variables.tf or terraform.tfvars)
+variable "proxmox_endpoint" {
+  description = "Proxmox API endpoint URL"
+  type        = string
+  # Example: https://proxmox.example.com:8006
+  # or: https://192.168.1.50:8006
+}
+
+variable "proxmox_api_token" {
+  description = "Proxmox API token in format user@realm!tokenid=token"
+  type        = string
+  sensitive   = true
+  # Example: terraform@pve!terraform-token=UUID
+}
+
+variable "proxmox_insecure" {
+  description = "Skip TLS certificate verification (not recommended for production)"
+  type        = bool
+  default     = false
+}
+
+variable "proxmox_ssh_user" {
+  description = "SSH username for Proxmox (if using SSH operations)"
+  type        = string
+  default     = "root"
+}
+
+variable "proxmox_host" {
+  description = "Proxmox host address for SSH"
+  type        = string
+  default     = ""
+}
+
+# Output provider info for debugging
+output "proxmox_endpoint" {
+  value = var.proxmox_endpoint
+}

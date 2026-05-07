@@ -1,0 +1,82 @@
+# Example Terraform variables for Proxmox VM Module
+# Copy this file to terraform.tfvars and update values
+
+# Proxmox Configuration
+proxmox_node      = "proxmox-01"
+storage_datastore = "local"
+
+# Cloud Image - Using Ubuntu 22.04 LTS example
+cloud_image_url = "https://cloud-images.ubuntu.com/releases/jammy/release/ubuntu-22.04-server-cloudimg-amd64.img"
+image_format    = "qcow2"
+
+# VM Configuration
+vm_name = "ubuntu-vm-01"
+vm_id   = 100
+
+# CPU Configuration
+cpu_cores   = 4
+cpu_sockets = 1
+cpu_type    = "x86-64-v2-AES"
+
+# Memory Configuration (in MB)
+memory_mb       = 4096
+memory_floating = 512
+
+# Disk Configuration
+disk_size_gb = 50
+disk_ssd     = true
+
+# Network Configuration
+network_devices = [
+  {
+    bridge = "vmbr0"
+    model  = "virtio"
+  }
+]
+
+# Static IP Configuration (leave empty for DHCP)
+ipv4_address = "192.168.1.100"
+ipv4_netmask = 24
+ipv4_gateway = "192.168.1.1"
+
+# IPv6 Configuration (optional)
+ipv6_address = ""
+ipv6_netmask = 64
+ipv6_gateway = ""
+
+# VGA/Display Configuration
+vga_type = "serial0"
+
+# BIOS Configuration
+bios_type = "seabios"
+
+# Cloud-init Configuration
+cloud_init_variables = {
+  hostname = "ubuntu-vm-01"
+  username = "ubuntu"
+  ssh_keys = [
+    "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC... your-ssh-public-key-here"
+  ]
+  packages = [
+    "curl",
+    "git",
+    "vim",
+    "htop",
+    "net-tools"
+  ]
+  runcmd = [
+    "apt-get install -y qemu-guest-agent",
+    "systemctl enable qemu-guest-agent"
+  ]
+}
+
+include_network_config = false
+
+# VM Lifecycle
+start_after_creation = true
+
+tags = [
+  "terraform",
+  "ubuntu",
+  "production"
+]
